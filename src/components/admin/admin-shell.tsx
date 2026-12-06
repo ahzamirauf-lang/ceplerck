@@ -13,6 +13,7 @@ import {
   LogOut,
   Menu,
   MessageCircle,
+  MessageSquareText,
   Package,
   QrCode,
   Settings,
@@ -33,6 +34,7 @@ const NAV = [
   { href: "/admin/products", label: "Produk", icon: Package },
   { href: "/admin/qris", label: "QRIS & Pembayaran", icon: QrCode },
   { href: "/admin/whatsapp", label: "WhatsApp", icon: MessageCircle },
+  { href: "/admin/messages", label: "Pesan Bot", icon: MessageSquareText },
   { href: "/admin/activity", label: "Activity log", icon: Activity },
   { href: "/admin/settings", label: "Pengaturan", icon: Settings },
 ];

@@ -1,4 +1,5 @@
 import { getStore } from "@/lib/store";
+import { todayInJakarta } from "@/lib/format";
 import type { Actor, CreateOrderResult } from "@/lib/store/types";
 import type { CreateOrderInput, OrderWithDetails } from "@/types";
 import {
@@ -7,6 +8,7 @@ import {
   notifyPaymentConfirmed,
   notifyPaymentFollowup,
   notifyPaymentRejected,
+  notifyPickupReminder,
   notifyProofSubmitted,
   notifyStatusUpdate,
 } from "@/lib/whatsapp/notifications";
@@ -91,4 +93,16 @@ export async function runExpiryAndFollowups(): Promise<{ expired: number; follow
     followups += 1;
   }
   return { expired, followups };
+}
+
+export async function runPickupReminders(): Promise<{ reminders: number; sessionDate: string }> {
+  const store = getStore();
+  const sessionDate = todayInJakarta();
+  const orders = await store.getOrdersForPickupReminder(sessionDate);
+  let reminders = 0;
+  for (const order of orders) {
+    await notifyPickupReminder(order);
+    reminders += 1;
+  }
+  return { reminders, sessionDate };
 }

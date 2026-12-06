@@ -133,6 +133,10 @@ export interface DataStore {
   getWhatsAppSession(phone: string): Promise<WhatsAppSessionState | null>;
   setWhatsAppSession(phone: string, state: string, context: Record<string, unknown>): Promise<void>;
 
+  getMessageTemplates(): Promise<Record<string, string>>;
+  saveMessageTemplates(input: Record<string, string>, actor: Actor): Promise<Record<string, string>>;
+  getOrdersForPickupReminder(sessionDate: string): Promise<OrderWithDetails[]>;
+
   expireReservations(): Promise<number>;
   getOrdersForFollowup(): Promise<Order[]>;
   markFollowup(orderId: string): Promise<void>;
