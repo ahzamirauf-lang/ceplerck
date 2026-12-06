@@ -82,6 +82,29 @@ export function settingKeyFor(key: MessageKey): string {
   return `msg_${key}`;
 }
 
+export function enabledKeyFor(key: MessageKey): string {
+  return `msg_${key}_enabled`;
+}
+
+/** A message is ON unless its flag is explicitly "0"/"false". Unknown = ON. */
+export function resolveEnabled(stored: Map<string, string>): Record<MessageKey, boolean> {
+  const resolved = {} as Record<MessageKey, boolean>;
+  for (const key of MESSAGE_KEYS) {
+    const raw = stored.get(enabledKeyFor(key));
+    resolved[key] = raw === undefined ? true : raw !== "0" && raw.toLowerCase() !== "false";
+  }
+  return resolved;
+}
+
+export interface MessageConfig {
+  templates: Record<MessageKey, string>;
+  enabled: Record<MessageKey, boolean>;
+}
+
+export function resolveConfig(stored: Map<string, string>): MessageConfig {
+  return { templates: resolveTemplates(stored), enabled: resolveEnabled(stored) };
+}
+
 export function isMessageKey(value: string): value is MessageKey {
   return (MESSAGE_KEYS as readonly string[]).includes(value);
 }
