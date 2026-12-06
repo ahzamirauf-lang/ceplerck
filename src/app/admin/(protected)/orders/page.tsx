@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  ArrowRight,
   CalendarDays,
   CheckCircle2,
   ClipboardList,
@@ -10,15 +9,15 @@ import {
   X,
 } from "lucide-react";
 import { getStore } from "@/lib/store";
-import { formatDateTime, formatRupiah, formatNumber } from "@/lib/format";
+import { formatRupiah, formatNumber } from "@/lib/format";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/input";
 import { EmptyState } from "@/components/ui/progress";
-import { PaymentBadge } from "@/components/ui/status-badge";
 import { orderFilterSchema } from "@/lib/validation/schemas";
 import { ORDER_STATUSES, PAYMENT_STATUSES, ORDER_STATUS_LABELS, PAYMENT_STATUS_LABELS } from "@/types";
 import type { OrderFilters } from "@/types";
+import { OrdersList, type OrderRow } from "@/components/admin/orders-list";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Pesanan" };
@@ -147,8 +146,8 @@ export default async function AdminOrdersPage({
         {hasFilter ? <span className="text-muted">Filter aktif · maksimal 200 hasil terbaru</span> : null}
       </div>
 
-      <div className="overflow-hidden rounded-3xl border border-black/[0.06] bg-white shadow-soft">
-        {orders.length === 0 ? (
+      {orders.length === 0 ? (
+        <div className="overflow-hidden rounded-3xl border border-black/[0.06] bg-white shadow-soft">
           <EmptyState
             icon={<ClipboardList className="h-5 w-5" />}
             title="Tidak ada pesanan"
@@ -161,79 +160,24 @@ export default async function AdminOrdersPage({
               ) : undefined
             }
           />
-        ) : (
-          <>
-            <div className="hidden overflow-x-auto md:block">
-              <table className="w-full text-left text-xs">
-                <thead className="bg-surface/80 text-[10px] uppercase tracking-[0.08em] text-muted">
-                  <tr>
-                    <th className="px-4 py-3 font-semibold">Pesanan</th>
-                    <th className="px-4 py-3 font-semibold">Customer</th>
-                    <th className="px-4 py-3 font-semibold">Jumlah</th>
-                    <th className="px-4 py-3 font-semibold">Total</th>
-                    <th className="px-4 py-3 font-semibold">Pembayaran</th>
-                    <th className="px-4 py-3 font-semibold">Status</th>
-                    <th className="px-4 py-3 font-semibold">Dibuat</th>
-                    <th className="px-4 py-3" />
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border/70">
-                  {orders.map((order) => (
-                    <tr key={order.id} className="transition hover:bg-surface/60">
-                      <td className="px-4 py-3">
-                        <p className="font-mono text-[11px] font-bold text-brand">#{order.orderNumber}</p>
-                        <p className="mt-0.5 text-[10px] text-muted">{order.session?.sessionDate ?? "-"}</p>
-                      </td>
-                      <td className="px-4 py-3">
-                        <p className="font-semibold text-ink">{order.customerName}</p>
-                        <p className="mt-0.5 text-[10px] text-muted">{order.major} · +{order.whatsappNumber}</p>
-                      </td>
-                      <td className="px-4 py-3 font-semibold text-ink">{order.quantity}</td>
-                      <td className="px-4 py-3 font-bold text-ink">{formatRupiah(order.totalPrice)}</td>
-                      <td className="px-4 py-3"><PaymentBadge status={order.paymentStatus} /></td>
-                      <td className="px-4 py-3">
-                        <span className="text-[10px] font-semibold text-muted">{ORDER_STATUS_LABELS[order.orderStatus]}</span>
-                      </td>
-                      <td className="px-4 py-3 text-[10px] text-muted">{formatDateTime(order.createdAt)}</td>
-                      <td className="px-4 py-3 text-right">
-                        <Link
-                          href={`/admin/orders/${order.id}`}
-                          className="inline-flex h-8 items-center gap-1 rounded-full bg-brand/10 px-3 text-[10px] font-bold text-brand transition hover:bg-brand hover:text-white"
-                        >
-                          Detail <ArrowRight className="h-3 w-3" />
-                        </Link>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            <div className="divide-y divide-border/70 md:hidden">
-              {orders.map((order) => (
-                <Link key={order.id} href={`/admin/orders/${order.id}`} className="block p-4 transition active:bg-surface">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <p className="font-mono text-[11px] font-bold text-brand">#{order.orderNumber}</p>
-                      <p className="mt-1 text-sm font-bold text-ink">{order.customerName}</p>
-                      <p className="text-[10px] text-muted">{order.major} · +{order.whatsappNumber}</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-sm font-extrabold text-ink">{formatRupiah(order.totalPrice)}</p>
-                      <p className="text-[10px] text-muted">{order.quantity} bungkus</p>
-                    </div>
-                  </div>
-                  <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-                    <PaymentBadge status={order.paymentStatus} />
-                    <Badge variant="outline">{ORDER_STATUS_LABELS[order.orderStatus]}</Badge>
-                    <span className="ml-auto text-[9px] text-muted">{formatDateTime(order.createdAt)}</span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </>
-        )}
-      </div>
+        </div>
+      ) : (
+        <OrdersList
+          orders={orders.map((order) => ({
+            id: order.id,
+            orderNumber: order.orderNumber,
+            customerName: order.customerName,
+            major: order.major,
+            whatsappNumber: order.whatsappNumber,
+            quantity: order.quantity,
+            totalPrice: order.totalPrice,
+            paymentStatus: order.paymentStatus,
+            orderStatus: order.orderStatus,
+            createdAt: order.createdAt,
+            sessionDate: order.session?.sessionDate ?? null,
+          }))}
+        />
+      )}
 
       <p className="text-center text-[10px] leading-relaxed text-muted">
         Menampilkan maksimal 200 pesanan terbaru. Gunakan pencarian &amp; filter untuk mempersempit hasil.

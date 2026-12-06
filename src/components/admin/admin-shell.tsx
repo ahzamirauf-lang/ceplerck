@@ -83,8 +83,8 @@ export function AdminShell({ admin, children }: { admin: AdminUser; children: Re
 
       <div className="mx-3 rounded-2xl border border-white/10 bg-white/[0.06] p-3">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-yellow text-xs font-extrabold text-brand-deep">
-            {admin.name.slice(0, 2).toUpperCase()}
+          <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl bg-white">
+            <LogoMark size={28} />
           </span>
           <div className="min-w-0">
             <p className="truncate text-xs font-bold text-white">{admin.name}</p>
@@ -187,8 +187,8 @@ export function AdminShell({ admin, children }: { admin: AdminUser; children: Re
             >
               <Store className="h-3.5 w-3.5 text-brand" /> Toko <ExternalLink className="h-3 w-3 text-muted" />
             </Link>
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand/10 text-[10px] font-extrabold text-brand">
-              {admin.name.slice(0, 2).toUpperCase()}
+            <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-white">
+              <LogoMark size={28} />
             </div>
           </div>
         </header>
