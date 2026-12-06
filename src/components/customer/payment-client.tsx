@@ -35,10 +35,12 @@ export function PaymentClient({
   order: initial,
   token,
   contactPhone,
+  botWhatsappNumber,
 }: {
   order: OrderWithDetails;
   token: string;
   contactPhone: string | null;
+  botWhatsappNumber: string | null;
 }) {
   const router = useRouter();
   const [live, setLive] = useState<LiveState>({
@@ -264,6 +266,31 @@ export function PaymentClient({
                 <dd className="mt-0.5 font-medium">{ORDER_STATUS_LABELS[live.orderStatus]}</dd>
               </div>
             </dl>
+
+            {botWhatsappNumber && !cancelled && !expired ? (
+              <a
+                href={`https://wa.me/${botWhatsappNumber}?text=${encodeURIComponent(
+                  `Halo GEPRRREK, saya baru buat pesanan #${initial.orderNumber}. Mohon kirim update pesanan ke WhatsApp ini.`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 flex items-start gap-3 rounded-xl border border-[#25D366]/40 bg-[#E6F7EC] p-4 transition active:scale-[0.99]"
+              >
+                <MessageCircle className="mt-0.5 h-6 w-6 shrink-0 text-[#128C7E]" />
+                <div className="flex-1">
+                  <p className="text-sm font-bold text-[#0B6B5B]">
+                    Chat bot WhatsApp dulu supaya kamu terima update
+                  </p>
+                  <p className="mt-0.5 text-[11px] leading-relaxed text-[#1F4E46]">
+                    Kirim pesan singkat ke bot GEPRRREK. Setelah itu bot bisa mengirim status
+                    pesanan, konfirmasi bayar, dan pengingat ambil ke WhatsApp kamu. Wajib sekali.
+                  </p>
+                  <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-3 py-1.5 text-xs font-semibold text-white">
+                    Buka WhatsApp <ExternalLink className="h-3 w-3" />
+                  </span>
+                </div>
+              </a>
+            ) : null}
 
             {!paid && !cancelled && !expired && secondsLeft !== null ? (
               <p className="mt-5 rounded border border-[#FEEFC3] bg-[#FEF7E0] p-3 text-sm text-[#7A4F01]">
