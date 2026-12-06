@@ -313,9 +313,23 @@ async function handleStatusUpdates(updates) {
   }
 }
 
+async function resolveJid(number) {
+  const digits = String(number).replace(/[^0-9]/g, "");
+  if (!digits) throw new Error("Nomor WhatsApp kosong.");
+  try {
+    const [info] = await sock.onWhatsApp(digits);
+    if (info?.exists && info.jid) return info.jid;
+    if (info?.jid && info.exists !== false) return info.jid;
+  } catch (error) {
+    console.error("[bridge] onWhatsApp gagal untuk", digits, "-", error.message);
+  }
+  // Fallback: direct JID. Works for numbers whose server variant is default.
+  return `${digits}@s.whatsapp.net`;
+}
+
 async function sendPayload(to, payload) {
   if (!sock || !connected) throw new Error("WhatsApp belum terhubung. Scan QR terlebih dahulu.");
-  const jid = toJid(to);
+  const jid = await resolveJid(to);
   const type = payload?.type;
 
   if (type === "text") {
