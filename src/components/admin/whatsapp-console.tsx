@@ -137,7 +137,7 @@ export function WhatsAppConsole({
                 className="mt-1.5"
                 rows={3}
                 maxLength={1000}
-                placeholder={mode === "inbound" ? "/help" : "Halo dari CEPLERK"}
+                placeholder={mode === "inbound" ? "/help" : "Halo dari GEPRRREK"}
                 required
               />
             </div>

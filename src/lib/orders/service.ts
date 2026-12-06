@@ -30,7 +30,18 @@ export async function attachPaymentProof(order: OrderWithDetails, fileUrl: strin
 
 export async function approveOrderPayment(orderId: string, actor: Actor): Promise<OrderWithDetails> {
   const store = getStore();
-  const updated = await store.approvePayment(orderId, actor);
+  const wasPaid = (await store.getOrderById(orderId))?.paymentStatus === "PAID";
+  let updated = await store.approvePayment(orderId, actor);
+  if (wasPaid) return updated;
+
+  // Confirmed orders go straight to the kitchen, so the customer gets one message.
+  if (updated.orderStatus === "PAYMENT_CONFIRMED") {
+    try {
+      updated = await store.updateOrderStatus(orderId, "PREPARING", actor);
+    } catch (error) {
+      console.error("[orders] auto PREPARING gagal:", error instanceof Error ? error.message : error);
+    }
+  }
   await notifyPaymentConfirmed(updated, updated.session);
   return updated;
 }

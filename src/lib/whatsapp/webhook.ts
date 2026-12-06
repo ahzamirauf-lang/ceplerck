@@ -126,7 +126,7 @@ function sessionSummary(session: OrderSession, stats: { remaining: number; packa
 async function sendHelp(phone: string) {
   await reply(
     phone,
-    `CEPLERK BOT — OWNER COMMANDS\n\n` +
+    `GEPRRREK BOT — OWNER COMMANDS\n\n` +
       `/summary — ringkasan pesanan hari ini\n` +
       `/orders — daftar pesanan terbaru\n` +
       `/price 15000 — ubah harga produk\n` +
@@ -151,7 +151,7 @@ async function sendSummary(phone: string) {
   const publicOverview = await store.getPublicOverview();
   await reply(
     phone,
-    `CEPLERK — SUMMARY\n\n${sessionSummary(session, {
+    `GEPRRREK — SUMMARY\n\n${sessionSummary(session, {
       remaining: publicOverview.stats.remaining,
       packages: publicOverview.stats.packagesReserved,
       orders: publicOverview.stats.ordersReceived,
@@ -178,7 +178,7 @@ async function sendOrders(phone: string) {
     (o) =>
       `#${o.orderNumber} — ${o.customerName} — ${o.quantity} bks — ${formatRupiah(o.totalPrice)} — ${PAYMENT_STATUS_LABELS[o.paymentStatus]} / ${ORDER_STATUS_LABELS[o.orderStatus]}`
   );
-  await reply(phone, `CEPLERK — ${orders.length} PESANAN TERBARU\n\n${lines.join("\n")}\n\nKelola: ${getAppUrl()}/admin/orders`);
+  await reply(phone, `GEPRRREK — ${orders.length} PESANAN TERBARU\n\n${lines.join("\n")}\n\nKelola: ${getAppUrl()}/admin/orders`);
 }
 
 async function handleOwner(phone: string, text: string) {
@@ -599,7 +599,7 @@ async function handleInboundImage(phone: string, message: WhatsAppMessage, owner
         if (latest && latest.paymentStatus !== "PAID" && latest.orderStatus !== "CANCELLED") orderId = latest.id;
       }
       if (!orderId) {
-        await reply(phone, "Tidak ada pesanan aktif untuk nomor ini. Buat pesanan terlebih dahulu di website CEPLERK.");
+        await reply(phone, "Tidak ada pesanan aktif untuk nomor ini. Buat pesanan terlebih dahulu di website GEPRRREK.");
         return;
       }
       const order = await store.getOrderById(orderId);
@@ -616,7 +616,7 @@ async function handleInboundImage(phone: string, message: WhatsAppMessage, owner
       await store.setWhatsAppSession(phone, "IDLE", {});
       await reply(
         phone,
-        `Bukti pembayaran untuk pesanan #${order.orderNumber} sudah diterima.\n\nStatus: PROOF SUBMITTED\nMohon tunggu verifikasi admin CEPLERK.`
+        `Bukti pembayaran untuk pesanan #${order.orderNumber} sudah diterima.\n\nStatus: PROOF SUBMITTED\nMohon tunggu verifikasi admin GEPRRREK.`
       );
       return;
     }
@@ -646,7 +646,7 @@ async function handleInbound(phone: string, message: WhatsAppMessage) {
     }
     if (payloadId.startsWith("confirm_payment:")) {
       if (!owner) {
-        await reply(phone, "Hanya owner CEPLERK yang dapat mengonfirmasi pembayaran.");
+        await reply(phone, "Hanya owner GEPRRREK yang dapat mengonfirmasi pembayaran.");
         return;
       }
       const orderId = payloadId.split(":")[1];
@@ -665,7 +665,7 @@ async function handleInbound(phone: string, message: WhatsAppMessage) {
     }
     if (payloadId.startsWith("reject_payment:")) {
       if (!owner) {
-        await reply(phone, "Hanya owner CEPLERK yang dapat menolak pembayaran.");
+        await reply(phone, "Hanya owner GEPRRREK yang dapat menolak pembayaran.");
         return;
       }
       const orderId = payloadId.split(":")[1];
@@ -717,7 +717,7 @@ async function handleInbound(phone: string, message: WhatsAppMessage) {
 
   await reply(
     phone,
-    `Halo! Ini WhatsApp Bot CEPLERK.\n\nKetik /status untuk melihat pesanan terakhir, atau kunjungi ${getAppUrl()} untuk memesan.\n\nBantuan customer: hubungi owner CEPLERK melalui website.`
+    `Halo! Ini WhatsApp Bot GEPRRREK.\n\nKetik /status untuk melihat pesanan terakhir, atau kunjungi ${getAppUrl()} untuk memesan.\n\nBantuan customer: hubungi owner GEPRRREK melalui website.`
   );
 }
 

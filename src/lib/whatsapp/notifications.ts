@@ -45,7 +45,7 @@ export async function notifyOrderCreated(order: Order, session: OrderSession) {
   await safe(() =>
     sendWhatsAppText(
       order.whatsappNumber,
-      `Halo, ${order.customerName}!\n\nTerima kasih sudah memesan di CEPLERK!\n\nBerikut detail pesanan kamu:\n\nOrder ID: #${order.orderNumber}\nNama: ${order.customerName}\nJurusan: ${order.major}\nJumlah: ${order.quantity} bungkus\nTotal: ${formatRupiah(order.totalPrice)}\nStatus pembayaran: Menunggu pembayaran.\n\nPengambilan:\n${pickupBlock(session)}\n\nSilakan selesaikan pembayaran menggunakan QRIS yang tersedia di website.\n\nCek status pesanan: ${trackingUrl(order)}\n\nTerima kasih!`,
+      `Halo, ${order.customerName}!\n\nTerima kasih sudah memesan di GEPRRREK!\n\nBerikut detail pesanan kamu:\n\nOrder ID: #${order.orderNumber}\nNama: ${order.customerName}\nJurusan: ${order.major}\nJumlah: ${order.quantity} bungkus\nTotal: ${formatRupiah(order.totalPrice)}\nStatus pembayaran: Menunggu pembayaran.\n\nPengambilan:\n${pickupBlock(session)}\n\nSilakan selesaikan pembayaran menggunakan QRIS yang tersedia di website.\n\nCek status pesanan: ${trackingUrl(order)}\n\nTerima kasih!`,
       { messageType: "order_created", orderId: order.id }
     )
   );
@@ -56,7 +56,7 @@ export async function notifyOrderCreated(order: Order, session: OrderSession) {
       owners.map((owner) =>
         sendWhatsAppText(
           owner,
-          `CEPLERK — PESANAN BARU\n\nOrder #${order.orderNumber}\nCustomer: ${order.customerName} (${order.major})\nJumlah: ${order.quantity} bungkus\nTotal: ${formatRupiah(order.totalPrice)}\n\nSisa pembayaran belum diterima. Pantau di dashboard: ${getAppUrl()}/admin/orders`,
+          `GEPRRREK — PESANAN BARU\n\nOrder #${order.orderNumber}\nCustomer: ${order.customerName} (${order.major})\nJumlah: ${order.quantity} bungkus\nTotal: ${formatRupiah(order.totalPrice)}\n\nSisa pembayaran belum diterima. Pantau di dashboard: ${getAppUrl()}/admin/orders`,
           { messageType: "owner_new_order", orderId: order.id }
         )
       )
@@ -80,7 +80,7 @@ export async function notifyProofSubmitted(order: OrderWithDetails) {
   await safe(() =>
     sendWhatsAppText(
       order.whatsappNumber,
-      `Terima kasih, ${order.customerName}!\n\nBukti pembayaran untuk pesanan #${order.orderNumber} sudah kami terima.\n\nStatus: PROOF SUBMITTED\nTotal: ${formatRupiah(order.totalPrice)}\n\nMohon tunggu verifikasi dari admin CEPLERK. Kami akan mengabari lewat WhatsApp setelah pembayaran diperiksa.`,
+      `Terima kasih, ${order.customerName}!\n\nBukti pembayaran untuk pesanan #${order.orderNumber} sudah kami terima.\n\nStatus: PROOF SUBMITTED\nTotal: ${formatRupiah(order.totalPrice)}\n\nMohon tunggu verifikasi dari admin GEPRRREK. Kami akan mengabari lewat WhatsApp setelah pembayaran diperiksa.`,
       { messageType: "proof_received", orderId: order.id }
     )
   );
@@ -92,18 +92,18 @@ export async function notifyProofSubmitted(order: OrderWithDetails) {
           await sendWhatsAppImage(
             owner,
             proofUrl,
-            `CEPLERK — PAYMENT VERIFICATION\n\nOrder #${order.orderNumber}\nCustomer: ${order.customerName}\nJurusan: ${order.major}\nQuantity: ${order.quantity} packages\nTotal: ${formatRupiah(order.totalPrice)}\n\nPayment proof has been submitted.`,
+            `GEPRRREK — PAYMENT VERIFICATION\n\nOrder #${order.orderNumber}\nCustomer: ${order.customerName}\nJurusan: ${order.major}\nQuantity: ${order.quantity} packages\nTotal: ${formatRupiah(order.totalPrice)}\n\nPayment proof has been submitted.`,
             { messageType: "owner_payment_proof", orderId: order.id }
           );
         }
         await sendWhatsAppButtons(
           owner,
-          `CEPLERK — PAYMENT VERIFICATION\n\nOrder #${order.orderNumber}\nCustomer: ${order.customerName}\nJurusan: ${order.major}\nQuantity: ${order.quantity} packages\nTotal: ${formatRupiah(order.totalPrice)}\n\nPayment proof has been submitted.${proofText}`,
+          `GEPRRREK — PAYMENT VERIFICATION\n\nOrder #${order.orderNumber}\nCustomer: ${order.customerName}\nJurusan: ${order.major}\nQuantity: ${order.quantity} packages\nTotal: ${formatRupiah(order.totalPrice)}\n\nPayment proof has been submitted.${proofText}`,
           [
             { id: `confirm_payment:${order.id}`, title: "✅ Konfirmasi" },
             { id: `reject_payment:${order.id}`, title: "❌ Tolak" },
           ],
-          { messageType: "owner_payment_actions", orderId: order.id, footer: "CEPLERK Owner" }
+          { messageType: "owner_payment_actions", orderId: order.id, footer: "GEPRRREK Owner" }
         );
       })
     )
@@ -114,7 +114,7 @@ export async function notifyPaymentConfirmed(order: Order, session: OrderSession
   await safe(() =>
     sendWhatsAppText(
       order.whatsappNumber,
-      `Pembayaran kamu berhasil dikonfirmasi!\n\nPesanan: #${order.orderNumber}\nJumlah: ${order.quantity} bungkus\nTotal: ${formatRupiah(order.totalPrice)}\nStatus: PAYMENT CONFIRMED.\n\nPesanan kamu sedang diproses.\n\nJangan lupa ambil pesanan sesuai jadwal berikut:\n\nTanggal: ${session ? pickupLabel(session.sessionDate) : "-"}\nWaktu: ${session ? `${formatTime(session.pickupStart)}–${formatTime(session.pickupEnd)} WIB` : "-"}\nLokasi: ${session ? `${session.pickupLocation}${session.pickupFloor ? `, ${session.pickupFloor}` : ""}` : "-"}\n\nTerima kasih sudah memesan di CEPLERK!\n\nLihat status: ${trackingUrl(order)}`,
+      `Pesanan kamu sudah dikonfirmasi!\n\nPesanan: #${order.orderNumber}\nJumlah: ${order.quantity} bungkus\nTotal: ${formatRupiah(order.totalPrice)}\nStatus: ${order.orderStatus === "PREPARING" ? "Sedang di dapur" : "Pembayaran dikonfirmasi"}.\n\nPesanan kamu sedang diproses di dapur GEPRRREK.\n\nJangan lupa ambil pesanan sesuai jadwal berikut:\n\nTanggal: ${session ? pickupLabel(session.sessionDate) : "-"}\nWaktu: ${session ? `${formatTime(session.pickupStart)}–${formatTime(session.pickupEnd)} WIB` : "-"}\nLokasi: ${session ? `${session.pickupLocation}${session.pickupFloor ? `, ${session.pickupFloor}` : ""}` : "-"}\n\nTerima kasih sudah memesan di GEPRRREK!\n\nLihat status: ${trackingUrl(order)}`,
       { messageType: "payment_confirmed", orderId: order.id }
     )
   );
@@ -138,7 +138,7 @@ export async function notifyCancelled(order: Order, session: OrderSession | null
   await safe(() =>
     sendWhatsAppText(
       order.whatsappNumber,
-      `Halo ${order.customerName},\n\nPesanan #${order.orderNumber} telah dibatalkan.\n\nTotal: ${formatRupiah(order.totalPrice)}\nAlasan: ${order.cancellationReason ?? "Dibatalkan"}\n\n${byOwner ? "Silakan hubungi owner CEPLERK jika kamu membutuhkan bantuan atau refund." : "Kuota pesanan sudah dikembalikan. Kamu dapat membuat pesanan baru selama kuota masih tersedia."}\n\nTerima kasih.`,
+      `Halo ${order.customerName},\n\nPesanan #${order.orderNumber} telah dibatalkan.\n\nTotal: ${formatRupiah(order.totalPrice)}\nAlasan: ${order.cancellationReason ?? "Dibatalkan"}\n\n${byOwner ? "Silakan hubungi owner GEPRRREK jika kamu membutuhkan bantuan atau refund." : "Kuota pesanan sudah dikembalikan. Kamu dapat membuat pesanan baru selama kuota masih tersedia."}\n\nTerima kasih.`,
       { messageType: "order_cancelled", orderId: order.id }
     )
   );
@@ -150,7 +150,7 @@ export async function notifyCancelled(order: Order, session: OrderSession | null
         owners.map((owner) =>
           sendWhatsAppText(
             owner,
-            `CEPLERK — PESANAN DIBATALKAN\n\nOrder #${order.orderNumber}\nCustomer: ${order.customerName}\nJumlah: ${order.quantity} bungkus\nTotal: ${formatRupiah(order.totalPrice)}\nAlasan: ${order.cancellationReason ?? "-"}\n\nKuota sudah dirilis otomatis. Jadwal pickup: ${session ? pickupLabel(session.sessionDate) : "-"}.`,
+            `GEPRRREK — PESANAN DIBATALKAN\n\nOrder #${order.orderNumber}\nCustomer: ${order.customerName}\nJumlah: ${order.quantity} bungkus\nTotal: ${formatRupiah(order.totalPrice)}\nAlasan: ${order.cancellationReason ?? "-"}\n\nKuota sudah dirilis otomatis. Jadwal pickup: ${session ? pickupLabel(session.sessionDate) : "-"}.`,
             { messageType: "owner_order_cancelled", orderId: order.id }
           )
         )
@@ -161,9 +161,9 @@ export async function notifyCancelled(order: Order, session: OrderSession | null
 
 export async function notifyStatusUpdate(order: Order, status: OrderStatus) {
   const messages: Partial<Record<OrderStatus, string>> = {
-    PREPARING: `Pesanan #${order.orderNumber} sedang disiapkan oleh dapur CEPLERK.`,
-    READY_FOR_PICKUP: `Pesanan #${order.orderNumber} sudah SIAP DIAMBIL! Tunjukkan nomor pesanan kepada tim CEPLERK.`,
-    COMPLETED: `Pesanan #${order.orderNumber} sudah selesai. Terima kasih sudah memesan di CEPLERK!`,
+    PREPARING: `Pesanan #${order.orderNumber} sedang disiapkan oleh dapur GEPRRREK.`,
+    READY_FOR_PICKUP: `Pesanan #${order.orderNumber} sudah SIAP DIAMBIL! Tunjukkan nomor pesanan kepada tim GEPRRREK.`,
+    COMPLETED: `Pesanan #${order.orderNumber} sudah selesai. Terima kasih sudah memesan di GEPRRREK!`,
   };
   const body = messages[status];
   if (!body) return;

@@ -25,7 +25,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ orderNumbe
     }
     if (order.paymentStatus === "PAID" || order.orderStatus === "COMPLETED") {
       return NextResponse.json(
-        { error: "Pesanan sudah dibayar. Hubungi owner CEPLERK untuk pembatalan/refund." },
+        { error: "Pesanan sudah dibayar. Hubungi owner GEPRRREK untuk pembatalan/refund." },
         { status: 409 }
       );
     }

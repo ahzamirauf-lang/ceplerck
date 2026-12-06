@@ -43,7 +43,7 @@ export default async function AdminQrisPage() {
           <div>
             <p className="text-sm font-bold text-ink">QRIS belum diunggah</p>
             <p className="mt-0.5 text-xs leading-relaxed text-muted">
-              Customer tidak bisa membuat pesanan baru sampai QRIS resmi CEPLERK diunggah. Ini mencegah pembayaran ke QRIS yang salah.
+              Customer tidak bisa membuat pesanan baru sampai QRIS resmi GEPRRREK diunggah. Ini mencegah pembayaran ke QRIS yang salah.
             </p>
           </div>
         </div>

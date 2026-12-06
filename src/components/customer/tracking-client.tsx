@@ -107,7 +107,7 @@ export function TrackingClient({
   const paymentHref = `/payment/${encodeURIComponent(initial.orderNumber)}?token=${encodeURIComponent(token)}`;
   const whatsappHref = contactPhone
     ? `https://wa.me/${contactPhone}?text=${encodeURIComponent(
-        `Halo CEPLERK, saya ingin menanyakan pesanan #${initial.orderNumber} atas nama ${initial.customerName}.`
+        `Halo GEPRRREK, saya ingin menanyakan pesanan #${initial.orderNumber} atas nama ${initial.customerName}.`
       )}`
     : null;
 
