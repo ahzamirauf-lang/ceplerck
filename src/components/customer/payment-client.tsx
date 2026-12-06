@@ -388,9 +388,9 @@ export function PaymentClient({
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={cn(formButtonClass, "mt-3 inline-flex h-11 items-center gap-2 rounded-xl bg-[#25D366] px-5 text-sm font-semibold text-white shadow-sm hover:bg-[#1FAD55]")}
+                        className={cn(formButtonClass, "mt-3 inline-flex h-10 items-center px-5 text-sm")}
                       >
-                        <MessageCircle className="h-4 w-4" /> Konfirmasi pesanan
+                        Konfirmasi pembayaran
                       </a>
                     ) : (
                       <Button
