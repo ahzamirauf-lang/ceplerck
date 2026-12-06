@@ -12,7 +12,7 @@
  * QR:   http://127.0.0.1:3001/qr
  */
 import { createServer } from "node:http";
-import { mkdir, readFile, writeFile, stat } from "node:fs/promises";
+import { mkdir, readFile, writeFile, stat, rm } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import makeWASocket, {
@@ -410,8 +410,16 @@ async function start() {
       starting = false;
       const code = lastDisconnect?.error?.output?.statusCode;
       if (code === DisconnectReason.loggedOut) {
-        console.error("[bridge] sesi logout. Hapus folder auth/ lalu jalankan ulang.");
-        process.exit(0);
+        console.error("[bridge] sesi logout. Menghapus sesi lama dan membuat QR baru...");
+        currentUser = null;
+        rm(AUTH_DIR, { recursive: true, force: true })
+          .catch((error) => console.error("[bridge] gagal hapus auth:", error.message))
+          .finally(() => {
+            setTimeout(() => {
+              start().catch((error) => console.error("[bridge] restart gagal:", error.message));
+            }, 3000);
+          });
+        return;
       }
       console.log(`[bridge] koneksi tertutup (${code ?? "unknown"}), mencoba ulang...`);
       setTimeout(() => {
