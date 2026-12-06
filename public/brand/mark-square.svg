@@ -1,0 +1,12 @@
+<svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CEPLERK favicon">
+  <rect width="400" height="400" rx="110" fill="#B3261E"/>
+  <path d="M84 216c0-10 8-18 18-18h196c10 0 18 8 18 18 0 66-52 120-116 120S84 282 84 216Z" fill="#FFF7E8"/>
+  <path d="M94 216h212c0 56-46 100-106 100S94 272 94 216Z" fill="#FFC943"/>
+  <path d="M108 184c22-36 60-56 104-56 40 0 74 18 92 48 6 10-2 22-14 22H122c-10 0-18-6-14-14Z" fill="#FFFFFF"/>
+  <path d="M160 92c26-34 68-48 104-32 16 8 22 28 12 42l-16 22c-26-16-62-22-90-12l-10-20Z" fill="#FFC943"/>
+  <path d="M226 64c14-22 44-28 62-12" stroke="#FF7A00" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="208" cy="252" r="10" fill="#FF174F"/>
+  <circle cx="262" cy="272" r="9" fill="#FF174F"/>
+  <circle cx="230" cy="298" r="8" fill="#FF174F"/>
+  <path d="M312 160c24-24 60-22 76 4" stroke="#FF174F" stroke-width="16" stroke-linecap="round"/>
+</svg>

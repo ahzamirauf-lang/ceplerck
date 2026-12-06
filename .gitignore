@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+.env
+.env.local
+.data
+public/uploads
+wa-bridge/node_modules
+wa-bridge/auth
+wa-bridge/media
+wa-bridge/data
+wa-bridge/.env
+*.log
+.DS_Store
+coverage

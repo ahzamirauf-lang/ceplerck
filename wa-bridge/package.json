@@ -1,0 +1,20 @@
+{
+  "name": "ceplerck-wa-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "WhatsApp Web (Baileys) bridge for CEPLERK — unofficial, scan QR to connect.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env index.mjs",
+    "dev": "node --watch --env-file-if-exists=.env index.mjs"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^7.1.0",
+    "pino": "^10.4.0",
+    "qrcode": "^1.5.4",
+    "qrcode-terminal": "^0.12.0"
+  }
+}

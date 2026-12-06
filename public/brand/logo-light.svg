@@ -1,0 +1,24 @@
+<svg width="760" height="200" viewBox="0 0 760 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CEPLERK">
+  <defs>
+    <linearGradient id="g" x1="20" y1="20" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D14B45"/>
+      <stop offset="1" stop-color="#B3261E"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <rect x="12" y="24" width="152" height="152" rx="46" fill="url(#g)" stroke="#FFFFFF" stroke-opacity=".18"/>
+    <path d="M46 104c0-4 3-7 7-7h70c4 0 7 3 7 7 0 24-18 42-42 42s-42-18-42-42Z" fill="#FFF7E8"/>
+    <path d="M50 104h76c0 20-16 36-38 36s-38-16-38-36Z" fill="#FFC943"/>
+    <path d="M55 92c8-13 21-20 37-20 15 0 26 6 33 17 2 4-1 8-5 8H59c-4 0-6-2-4-5Z" fill="#FFFFFF"/>
+    <path d="M74 54c9-13 24-18 37-12 6 3 8 10 4 15l-6 8c-9-6-22-8-32-4l-3-7Z" fill="#FFC943"/>
+    <path d="M97 43c5-8 16-10 22-4" stroke="#FF7A00" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="91" cy="117" r="4" fill="#FF174F"/>
+    <circle cx="110" cy="124" r="3.5" fill="#FF174F"/>
+    <circle cx="99" cy="134" r="3" fill="#FF174F"/>
+    <path d="M128 74c9-9 22-8 28 1" stroke="#FF174F" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g fill="#FFFFFF" font-family="'Plus Jakarta Sans','Segoe UI',Arial,sans-serif">
+    <text x="196" y="111" font-size="76" font-weight="800" letter-spacing="1">CEPLERK</text>
+    <text x="199" y="148" font-size="20" font-weight="600" letter-spacing="5" fill="#F3C6C3">AYAM GEPREK • BANDUNG</text>
+  </g>
+</svg>

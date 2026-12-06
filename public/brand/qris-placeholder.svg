@@ -1,0 +1,15 @@
+<svg width="800" height="800" viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QRIS belum diunggah">
+  <rect width="800" height="800" rx="48" fill="#F5F5F7"/>
+  <rect x="36" y="36" width="728" height="728" rx="32" fill="#FFFFFF" stroke="#DDD9E8" stroke-width="4" stroke-dasharray="16 14"/>
+  <g stroke="#B9B4CA" stroke-width="10" stroke-linecap="round">
+    <path d="M250 300v-50h50"/>
+    <path d="M550 300v-50h-50"/>
+    <path d="M250 500v50h50"/>
+    <path d="M550 500v50h-50"/>
+  </g>
+  <rect x="320" y="330" width="160" height="140" rx="18" fill="#B3261E" fill-opacity=".12"/>
+  <path d="M360 410l24-28 20 22 18-16 18 22" stroke="#B3261E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="392" cy="372" r="10" fill="#FFC943"/>
+  <text x="400" y="580" text-anchor="middle" font-family="'Plus Jakarta Sans','Segoe UI',Arial,sans-serif" font-size="30" font-weight="700" fill="#252334">QRIS belum diunggah</text>
+  <text x="400" y="622" text-anchor="middle" font-family="'Plus Jakarta Sans','Segoe UI',Arial,sans-serif" font-size="20" font-weight="500" fill="#85838F">Admin perlu mengunggah gambar QRIS resmi.</text>
+</svg>

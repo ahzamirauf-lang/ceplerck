@@ -1,0 +1,18 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CEPLERK mark">
+  <defs>
+    <linearGradient id="gm" x1="10" y1="10" x2="190" y2="190" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C94A45"/>
+      <stop offset="1" stop-color="#A93226"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="60" fill="url(#gm)"/>
+  <path d="M42 110c0-5 4-9 9-9h98c5 0 9 4 9 9 0 33-26 59-58 59s-58-26-58-59Z" fill="#FFF7E8"/>
+  <path d="M47 110h105c0 28-23 50-52 50s-53-22-53-50Z" fill="#FFC943"/>
+  <path d="M54 94c11-18 30-28 52-28 20 0 37 9 46 24 3 5-1 11-7 11H61c-5 0-9-3-7-7Z" fill="#FFFFFF"/>
+  <path d="M80 46c13-17 34-24 52-16 8 4 11 14 6 21l-8 11c-13-8-31-11-45-6l-5-10Z" fill="#FFC943"/>
+  <path d="M113 32c7-11 22-14 31-6" stroke="#FF7A00" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="104" cy="128" r="5" fill="#FF174F"/>
+  <circle cx="131" cy="138" r="4.5" fill="#FF174F"/>
+  <circle cx="115" cy="151" r="4" fill="#FF174F"/>
+  <path d="M156 80c12-12 30-11 38 2" stroke="#FF174F" stroke-width="8" stroke-linecap="round"/>
+</svg>

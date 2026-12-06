@@ -1,0 +1,67 @@
+<svg width="900" height="900" viewBox="0 0 900 900" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ayam Geprek with rice">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="40" x2="840" y2="860" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7B6BFF"/>
+      <stop offset="1" stop-color="#4A35D8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(450 390) rotate(90) scale(330)">
+      <stop stop-color="#FFC943" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#FFC943" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="plate" x1="230" y1="540" x2="680" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E9E5FF"/>
+    </linearGradient>
+    <linearGradient id="rice" x1="320" y1="500" x2="600" y2="670" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFDF7"/>
+      <stop offset="1" stop-color="#F4EAD5"/>
+    </linearGradient>
+    <linearGradient id="chicken" x1="360" y1="380" x2="680" y2="610" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB347"/>
+      <stop offset=".55" stop-color="#F08A1D"/>
+      <stop offset="1" stop-color="#C95A12"/>
+    </linearGradient>
+    <filter id="shadow" x="120" y="440" width="660" height="400" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#3B0B08" flood-opacity=".32"/>
+    </filter>
+  </defs>
+  <rect width="900" height="900" rx="72" fill="url(#bg)"/>
+  <circle cx="450" cy="400" r="330" fill="url(#glow)"/>
+  <circle cx="170" cy="190" r="16" fill="#FFC943" fill-opacity=".7"/>
+  <circle cx="760" cy="250" r="10" fill="#FFC943" fill-opacity=".5"/>
+  <circle cx="700" cy="140" r="22" fill="#FF174F" fill-opacity=".35"/>
+  <path d="M120 690c70-40 140-40 210 0" stroke="#FFFFFF" stroke-opacity=".18" stroke-width="10" stroke-linecap="round"/>
+  <path d="M690 720c50-30 100-32 150-6" stroke="#FFFFFF" stroke-opacity=".14" stroke-width="10" stroke-linecap="round"/>
+  <g filter="url(#shadow)">
+    <ellipse cx="450" cy="650" rx="268" ry="170" fill="url(#plate)"/>
+    <ellipse cx="450" cy="638" rx="228" ry="138" fill="#FFFFFF"/>
+    <ellipse cx="450" cy="648" rx="196" ry="112" fill="#F8F4EA"/>
+  </g>
+  <g>
+    <path d="M300 600c0-74 62-134 138-134 40 0 75 16 101 42 27-12 58-9 81 9 34 27 38 76 9 108-22 24-55 31-85 18-24 42-69 70-120 70-70 0-124-51-124-113Z" fill="url(#rice)"/>
+    <path d="M332 576c26-36 71-60 122-60 24 0 47 5 67 15" stroke="#E6DAC3" stroke-width="10" stroke-linecap="round"/>
+    <path d="M352 616c18-22 46-36 79-36" stroke="#E6DAC3" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g>
+    <path d="M420 500c-17-49 6-96 52-117 50-23 106-4 131 42 16 30 13 64-6 90 28 20 41 52 35 85-9 49-51 80-102 77-29-2-55-16-72-38-20 14-46 20-71 14-50-12-81-61-69-110 7-29 26-51 52-63 14-7 28-9 42-7 3 9 5 18 8 27Z" fill="url(#chicken)"/>
+    <path d="M450 430c12-16 34-24 54-20" stroke="#FFD79B" stroke-width="12" stroke-linecap="round"/>
+    <path d="M500 420c4-12 14-22 26-26" stroke="#FFD79B" stroke-width="9" stroke-linecap="round"/>
+    <path d="M476 546c14-13 35-16 53-8" stroke="#A8480B" stroke-width="9" stroke-linecap="round"/>
+    <path d="M543 566c13-9 30-9 43 1" stroke="#A8480B" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g>
+    <path d="M250 640c22-17 52-15 72 5 19 20 20 51 2 72-17 20-47 26-70 13-26-15-31-51-15-76 3-5 7-10 11-14Z" fill="#E8323C"/>
+    <circle cx="286" cy="678" r="7" fill="#FF7A85"/>
+    <path d="M600 690c19-14 45-12 62 5 16 17 16 44 0 61-16 16-42 17-59 2-18-16-20-44-4-61l1-7Z" fill="#E8323C"/>
+    <circle cx="631" cy="723" r="5" fill="#FF7A85"/>
+  </g>
+  <g>
+    <path d="M640 540c18-18 47-18 65 0 18 18 18 47 0 65-18 18-47 18-65 0-18-18-18-47 0-65Z" fill="#7BC96F"/>
+    <path d="M654 558c11-9 28-7 37 4" stroke="#4F9A46" stroke-width="7" stroke-linecap="round"/>
+    <path d="M704 612c14-14 37-14 52 0 14 14 14 37 0 52-14 14-37 14-52 0-14-14-14-37 0-52Z" fill="#8FD483"/>
+  </g>
+  <g fill="#FFF9EC" font-family="'Plus Jakarta Sans','Segoe UI',Arial,sans-serif">
+    <text x="450" y="805" text-anchor="middle" font-size="34" font-weight="700" letter-spacing="10">AYAM GEPREK</text>
+    <text x="450" y="846" text-anchor="middle" font-size="20" font-weight="500" letter-spacing="6" fill="#D8D2FF">PEDAS • GURIH • NAMPOL</text>
+  </g>
+</svg>
