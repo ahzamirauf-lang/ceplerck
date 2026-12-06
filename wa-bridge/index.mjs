@@ -28,7 +28,7 @@ import qrcodeTerminal from "qrcode-terminal";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const PORT = Number(process.env.BRIDGE_PORT ?? 3001);
+const PORT = Number(process.env.PORT ?? process.env.BRIDGE_PORT ?? 3001);
 const HOST = process.env.BRIDGE_HOST ?? "127.0.0.1";
 const SECRET = process.env.BRIDGE_SECRET ?? "";
 const PUBLIC_URL = (process.env.BRIDGE_PUBLIC_URL ?? `http://${HOST}:${PORT}`).replace(/\/$/, "");
