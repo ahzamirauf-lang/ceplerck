@@ -436,24 +436,16 @@ export function PaymentClient({
                         <Trash2 className="h-4 w-4 text-[#C5221F]" />
                       </Button>
                     </div>
-                    <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+                    <div className="mt-3">
                       <Button
                         type="button"
                         onClick={() => void upload()}
                         loading={uploading}
                         disabled={uploading}
-                        className={cn(formButtonClass, "h-11 flex-1 rounded-lg px-5 text-sm font-semibold")}
+                        size="lg"
+                        className={cn(formButtonClass, "w-full rounded-xl text-base font-semibold")}
                       >
                         {uploading ? "Mengunggah..." : "Kirim bukti"}
-                      </Button>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        disabled={uploading}
-                        className="h-11 rounded-lg px-5 text-sm font-semibold shadow-none sm:w-28"
-                        onClick={() => setFile(null)}
-                      >
-                        Batal
                       </Button>
                     </div>
                   </div>
