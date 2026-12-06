@@ -13,3 +13,6 @@ wa-bridge/.env
 *.log
 .DS_Store
 coverage
+
+# Local Netlify folder
+.netlify
