@@ -9,7 +9,13 @@ import { useLiveOverview } from "@/components/customer/use-live-overview";
 import { Button } from "@/components/ui/button";
 import type { PublicOverviewDTO } from "@/lib/public";
 
-export function OrderPageClient({ initial }: { initial: PublicOverviewDTO }) {
+export function OrderPageClient({
+  initial,
+  botNumber,
+}: {
+  initial: PublicOverviewDTO;
+  botNumber: string | null;
+}) {
   const { data } = useLiveOverview(initial);
   const { product, stats } = data;
   const canOrder = stats.isOpen && product.isActive && data.paymentAvailable;
@@ -19,7 +25,7 @@ export function OrderPageClient({ initial }: { initial: PublicOverviewDTO }) {
       <SiteHeader backHref="/" backLabel="Beranda" />
       <FormContainer className="py-8 sm:py-10">
         {canOrder ? (
-          <OrderWizard data={data} />
+          <OrderWizard data={data} botNumber={botNumber} />
         ) : (
           <FormCard>
             <div className="p-6 sm:p-9">
