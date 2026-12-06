@@ -158,12 +158,12 @@ export function MessagesForm({ initial, initialEnabled }: { initial: Messages; i
       </div>
 
       {/* Left-aligned so the floating "Powered by Netlify" badge (bottom-right) never covers it. */}
-      <div className="fixed bottom-4 left-4 z-20 flex items-center gap-3 lg:left-72">
+      <div className="fixed bottom-4 left-4 z-20 flex items-center gap-2 lg:left-72">
         <Button type="submit" loading={saving} className="shadow-lg">
-          {!saving && <Save className="h-4 w-4" />} Simpan semua pesan
+          {!saving && <Save className="h-4 w-4" />} Simpan
         </Button>
-        <span className="rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold text-muted shadow-sm backdrop-blur">
-          {activeCount}/{MESSAGE_KEYS.length} pesan aktif
+        <span className="hidden rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold text-muted shadow-sm backdrop-blur sm:inline-flex">
+          {activeCount}/{MESSAGE_KEYS.length} aktif
         </span>
       </div>
     </form>
