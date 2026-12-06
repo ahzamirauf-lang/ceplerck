@@ -18,7 +18,7 @@ export function Logo({
   const img = (
     <Image
       src="/brand/logo.png"
-      alt="CEPLERK"
+      alt="GEPRRREK"
       width={Math.round(height * (2663 / 812))}
       height={height}
       priority
@@ -28,7 +28,7 @@ export function Logo({
   );
   if (!href) return img;
   return (
-    <Link href={href} aria-label="CEPLERK beranda" className="inline-flex shrink-0 items-center">
+    <Link href={href} aria-label="GEPRRREK beranda" className="inline-flex shrink-0 items-center">
       {img}
     </Link>
   );
@@ -37,7 +37,7 @@ export function Logo({
 export function LogoMark({ className, size = 44 }: { className?: string; size?: number }) {
   return (
     <Image
-      src="/brand/mark.svg"
+      src="/brand/mark.png"
       alt=""
       width={size}
       height={size}

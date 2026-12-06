@@ -111,7 +111,7 @@ export function QrisForm({ config }: { config: PaymentConfig }) {
             <div className="overflow-hidden rounded-2xl border border-border bg-surface p-2">
               {previewUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={previewUrl} alt="QRIS CEPLERK" className="aspect-square w-full rounded-xl bg-white object-contain" />
+                <img src={previewUrl} alt="QRIS GEPRRREK" className="aspect-square w-full rounded-xl bg-white object-contain" />
               ) : (
                 <div className="flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-white text-muted">
                   <QrCode className="h-10 w-10" />
@@ -121,7 +121,7 @@ export function QrisForm({ config }: { config: PaymentConfig }) {
             </div>
             <div>
               <p className="text-xs leading-relaxed text-muted">
-                Unggah gambar QRIS resmi CEPLERK. Customer akan melihat gambar ini saat membayar. Gunakan QRIS statis yang mendukung nominal manual.
+                Unggah gambar QRIS resmi GEPRRREK. Customer akan melihat gambar ini saat membayar. Gunakan QRIS statis yang mendukung nominal manual.
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Button type="button" variant="outline" size="sm" onClick={() => inputRef.current?.click()}>

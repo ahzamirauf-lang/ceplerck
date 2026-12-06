@@ -5,7 +5,7 @@ import { AdminShell } from "@/components/admin/admin-shell";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: { default: "Dashboard", template: "%s · CEPLERK Admin" },
+  title: { default: "Dashboard", template: "%s · GEPRRREK Admin" },
   robots: { index: false, follow: false },
 };
 

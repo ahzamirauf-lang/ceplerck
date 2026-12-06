@@ -244,7 +244,7 @@ export function WhatsAppCustomerButton({
   className?: string;
 }) {
   const href = `https://wa.me/${phone}?text=${encodeURIComponent(
-    `Halo ${customerName}, kami dari CEPLERK ingin menindaklanjuti pesanan #${orderNumber}.`
+    `Halo ${customerName}, kami dari GEPRRREK ingin menindaklanjuti pesanan #${orderNumber}.`
   )}`;
   return (
     <Button asChild variant="outline" className={className}>

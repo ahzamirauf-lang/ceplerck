@@ -31,7 +31,7 @@ export function closedMessage(reason: string | null): string {
     case "NO_SESSION":
       return "Belum ada sesi pemesanan. Pantau terus ya!";
     case "PAYMENT_UNAVAILABLE":
-      return "QRIS pembayaran belum tersedia. Hubungi admin CEPLERK.";
+      return "QRIS pembayaran belum tersedia. Hubungi admin GEPRRREK.";
     default:
       return "Pesanan sedang ditutup. Silakan cek kembali nanti.";
   }

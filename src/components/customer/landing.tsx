@@ -39,7 +39,7 @@ export function Landing({ initial }: { initial: PublicOverviewDTO }) {
         <FormCard>
           <div className="p-5 sm:p-9">
             <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand">
-              CEPLERK · BINUS University Bandung
+              GEPRRREK · BINUS University Bandung
             </p>
             <h1 className="mt-2 text-[26px] font-normal leading-snug text-[#202124] sm:text-[32px]">
               Pesan Ayam Geprek

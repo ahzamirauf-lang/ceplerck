@@ -18,7 +18,7 @@ export function SetupError({ message }: { message: string }) {
         <FormCard>
           <div className="p-5 sm:p-8">
             <h1 className="text-[26px] font-normal leading-snug text-[#202124] sm:text-[30px]">
-              CEPLERK belum bisa memuat data
+              GEPRRREK belum bisa memuat data
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-[#5F6368]">
               Aplikasi berjalan, tetapi koneksi database belum siap. Ini biasanya terjadi saat setup

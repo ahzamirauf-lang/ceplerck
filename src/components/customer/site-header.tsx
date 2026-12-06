@@ -28,7 +28,7 @@ export function SiteHeader({
 export function SiteFooter() {
   return (
     <footer className="mx-auto w-full max-w-[720px] px-4 py-8 text-center text-[11px] leading-relaxed text-[#80868B]">
-      © {new Date().getFullYear()} CEPLERK · Ayam Geprek
+      © {new Date().getFullYear()} GEPRRREK · Ayam Geprek
       <span className="mx-1.5">·</span>
       <Link href="/admin" className="hover:text-brand">
         Admin

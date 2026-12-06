@@ -56,7 +56,7 @@ export function AdminLoginForm() {
         </div>
         <div className="relative max-w-lg">
           <span className="eyebrow bg-white/10 text-white/80">
-            <ShieldCheck className="h-3.5 w-3.5 text-brand-yellow" /> CEPLERK Admin
+            <ShieldCheck className="h-3.5 w-3.5 text-brand-yellow" /> GEPRRREK Admin
           </span>
           <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-[-0.035em]">
             Kelola pesanan,
@@ -66,7 +66,7 @@ export function AdminLoginForm() {
             <span className="text-brand-yellow">dalam satu tempat.</span>
           </h1>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-white/55">
-            Dashboard operasional CEPLERK. Setiap aksi penting tercatat di activity log dan perubahan langsung diterima customer.
+            Dashboard operasional GEPRRREK. Setiap aksi penting tercatat di activity log dan perubahan langsung diterima customer.
           </p>
         </div>
         <div className="relative grid grid-cols-3 gap-3">
@@ -102,7 +102,7 @@ export function AdminLoginForm() {
               <LogoMark size={48} />
               <div>
                 <p className="text-lg font-extrabold tracking-tight text-ink">Masuk ke dashboard</p>
-                <p className="text-xs text-muted">Gunakan akun admin CEPLERK.</p>
+                <p className="text-xs text-muted">Gunakan akun admin GEPRRREK.</p>
               </div>
             </div>
 

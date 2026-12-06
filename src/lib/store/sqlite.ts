@@ -371,7 +371,7 @@ function seed(db: DatabaseSync) {
     ).run(
       randomUUID(),
       "Ayam Geprek + Nasi",
-      "Ayam crispy yang digeprek dengan sambal bawang pedas nampol, disajikan bersama nasi hangat, lalapan, dan kerupuk. Dibuat fresh setiap pagi oleh dapur CEPLERK.",
+      "Ayam crispy yang digeprek dengan sambal bawang pedas nampol, disajikan bersama nasi hangat, lalapan, dan kerupuk. Dibuat fresh setiap pagi oleh dapur GEPRRREK.",
       15000,
       "/brand/product-placeholder.svg",
       ts,
@@ -395,7 +395,7 @@ function seed(db: DatabaseSync) {
       tomorrowInJakarta(),
       "BINUS University Bandung",
       "Lantai 5",
-      "Temui tim CEPLERK di area lobi lantai 5. Tunjukkan nomor pesanan dan bukti pembayaran.",
+      "Temui tim GEPRRREK di area lobi lantai 5. Tunjukkan nomor pesanan dan bukti pembayaran.",
       ts,
       ts
     );
@@ -434,7 +434,7 @@ function seed(db: DatabaseSync) {
     ).run(
       randomUUID(),
       email,
-      env("ADMIN_NAME", "Owner CEPLERK"),
+      env("ADMIN_NAME", "Owner GEPRRREK"),
       hashPassword(getAdminDevPassword()),
       now()
     );
@@ -451,7 +451,7 @@ function seed(db: DatabaseSync) {
         "2. Scan gambar QRIS di halaman pembayaran.",
         "3. Masukkan nominal pembayaran sesuai total pesanan (QRIS statis tidak mengisi nominal otomatis).",
         "4. Simpan bukti pembayaran lalu unggah melalui tombol Upload Bukti Pembayaran.",
-        "5. Pembayaran diverifikasi manual oleh admin CEPLERK.",
+        "5. Pembayaran diverifikasi manual oleh admin GEPRRREK.",
       ].join("\n"),
       now()
     );
@@ -750,7 +750,7 @@ class SqliteStore implements DataStore {
         db.prepare("SELECT * FROM payment_config WHERE id = 'default'").get() as Row | undefined
       );
       if (!config.qrisImageUrl || config.qrisImageUrl.includes("qris-placeholder")) {
-        throw new Error("Pembayaran QRIS belum tersedia. Hubungi admin CEPLERK.");
+        throw new Error("Pembayaran QRIS belum tersedia. Hubungi admin GEPRRREK.");
       }
 
       const year = new Date().getFullYear();

@@ -144,7 +144,7 @@ export function ProductForm({ product }: { product: Product }) {
             </div>
             <div className="flex-1">
               <p className="text-xs leading-relaxed text-muted">
-                Gunakan foto asli CEPLERK. Rasio disarankan 1:1, JPG/PNG/WEBP maksimal 5 MB.
+                Gunakan foto asli GEPRRREK. Rasio disarankan 1:1, JPG/PNG/WEBP maksimal 5 MB.
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Button type="button" variant="outline" size="sm" onClick={() => inputRef.current?.click()}>

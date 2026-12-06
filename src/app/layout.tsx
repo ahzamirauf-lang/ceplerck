@@ -14,15 +14,21 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(getAppUrl()),
   title: {
-    default: "CEPLERK — Ayam Geprek, Fresh & Nampol",
-    template: "%s · CEPLERK",
+    default: "GEPRRREK — Ayam Geprek, Fresh & Nampol",
+    template: "%s · GEPRRREK",
   },
   description:
-    "Pesan Ayam Geprek CEPLERK secara online. Fresh, pedas nampol, siap diambil di BINUS University Bandung.",
-  icons: { icon: "/brand/mark-square.svg" },
+    "Pesan Ayam Geprek GEPRRREK secara online. Fresh, pedas nampol, siap diambil di BINUS University Bandung.",
+  icons: {
+    icon: [
+      { url: "/brand/favicon.ico", sizes: "any" },
+      { url: "/brand/favicon.png", type: "image/png" },
+    ],
+    apple: "/brand/icon-192.png",
+  },
   openGraph: {
-    title: "CEPLERK — Ayam Geprek Online Ordering",
-    description: "Pesan Ayam Geprek CEPLERK. Bayar QRIS, ambil sesuai jadwal.",
+    title: "GEPRRREK — Ayam Geprek Online Ordering",
+    description: "Pesan Ayam Geprek GEPRRREK. Bayar QRIS, ambil sesuai jadwal.",
     images: ["/brand/product-placeholder.svg"],
   },
 };

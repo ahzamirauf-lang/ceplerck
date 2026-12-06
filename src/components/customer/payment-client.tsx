@@ -208,7 +208,7 @@ export function PaymentClient({
 
   const whatsappHref = contactPhone
     ? `https://wa.me/${contactPhone}?text=${encodeURIComponent(
-        `Halo CEPLERK, saya ingin bertanya tentang pesanan #${initial.orderNumber} (${initial.customerName}).`
+        `Halo GEPRRREK, saya ingin bertanya tentang pesanan #${initial.orderNumber} (${initial.customerName}).`
       )}`
     : null;
   const statusHref = `/tracking/${encodeURIComponent(initial.orderNumber)}?token=${encodeURIComponent(token)}&confirmed=1`;
@@ -223,7 +223,7 @@ export function PaymentClient({
         ? "Bukti pembayaran terkirim"
         : "Pembayaran pesanan";
   const description = paid
-    ? "Admin sudah mengonfirmasi pembayaran. Pesanan masuk ke dapur CEPLERK."
+    ? "Admin sudah mengonfirmasi pembayaran. Pesanan masuk ke dapur GEPRRREK."
     : cancelled
       ? "Slot pesanan sudah dikembalikan ke kuota. Kamu bisa memesan lagi jika masih tersedia."
       : proofSent
@@ -295,7 +295,7 @@ export function PaymentClient({
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={initial.qrisImageUrlSnapshot || "/brand/qris-placeholder.svg"}
-                      alt="QRIS CEPLERK"
+                      alt="QRIS GEPRRREK"
                       className="aspect-square w-full rounded bg-white object-contain"
                     />
                   </div>
@@ -471,7 +471,7 @@ export function PaymentClient({
                 />
                 <p className="mt-3 flex items-start gap-1.5 text-[11px] leading-relaxed text-[#5F6368]">
                   <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand" />
-                  Upload bukti tidak otomatis melunasi pesanan. Admin CEPLERK memverifikasi setiap
+                  Upload bukti tidak otomatis melunasi pesanan. Admin GEPRRREK memverifikasi setiap
                   pembayaran.
                 </p>
               </div>

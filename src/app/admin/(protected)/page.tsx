@@ -68,7 +68,7 @@ export default async function AdminDashboardPage() {
             {greeting}, {admin?.name.split(" ")[0] ?? "Owner"}.
           </h1>
           <p className="mt-1 text-sm text-muted">
-            Ini ringkasan operasional CEPLERK hari ini.
+            Ini ringkasan operasional GEPRRREK hari ini.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

@@ -51,7 +51,7 @@ export async function loginAdmin(email: string, password: string): Promise<{ ok:
       await supabase.auth.signOut();
       return {
         ok: false,
-        error: "Akun ini belum terdaftar sebagai admin CEPLERK. Hubungi owner untuk menambahkan email kamu ke tabel admin_users.",
+        error: "Akun ini belum terdaftar sebagai admin GEPRRREK. Hubungi owner untuk menambahkan email kamu ke tabel admin_users.",
       };
     }
     return { ok: true };

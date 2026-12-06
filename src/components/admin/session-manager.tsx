@@ -337,7 +337,7 @@ export function SessionManager({
                 className="mt-1.5"
                 rows={3}
                 maxLength={500}
-                placeholder="Contoh: Temui tim CEPLERK di lobi lantai 5. Tunjukkan nomor pesanan."
+                placeholder="Contoh: Temui tim GEPRRREK di lobi lantai 5. Tunjukkan nomor pesanan."
               />
             </div>
           </div>

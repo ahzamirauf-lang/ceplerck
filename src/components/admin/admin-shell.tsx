@@ -173,7 +173,7 @@ export function AdminShell({ admin, children }: { admin: AdminUser; children: Re
           </button>
           <div className="hidden items-center gap-2 lg:flex">
             <LogoMark size={28} />
-            <span className="text-xs font-bold text-ink">CEPLERK Admin</span>
+            <span className="text-xs font-bold text-ink">GEPRRREK Admin</span>
             <span className="text-muted/40">/</span>
             <span className="text-xs text-muted">Operations</span>
           </div>

@@ -26,7 +26,7 @@ export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
   AWAITING_PAYMENT: "Menunggu Pembayaran",
   PAYMENT_VERIFICATION: "Verifikasi Pembayaran",
   PAYMENT_CONFIRMED: "Pembayaran Dikonfirmasi",
-  PREPARING: "Sedang Disiapkan",
+  PREPARING: "Sedang di Dapur",
   READY_FOR_PICKUP: "Siap Diambil",
   COMPLETED: "Selesai",
   CANCELLED: "Dibatalkan",
