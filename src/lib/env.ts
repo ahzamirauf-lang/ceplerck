@@ -75,6 +75,15 @@ export function getWhatsAppConfig() {
   };
 }
 
+// The number the Baileys bridge is linked to — customers must chat this first
+// so that Baileys/WhatsApp Web allows outbound messages to reach them.
+export function getWhatsAppBotNumber(): string {
+  const explicit = env("WHATSAPP_BOT_NUMBER");
+  if (explicit) return explicit.replace(/\D/g, "");
+  const fallback = getWhatsAppConfig().ownerNumbers[0] ?? "";
+  return fallback.replace(/\D/g, "");
+}
+
 export function isWhatsAppConfigured(): boolean {
   const c = getWhatsAppConfig();
   if (c.transport === "baileys") return Boolean(c.bridgeUrl && c.bridgeSecret);

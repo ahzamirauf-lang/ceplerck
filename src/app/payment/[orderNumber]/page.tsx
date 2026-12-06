@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getStore } from "@/lib/store";
 import { firstOwnerNumber } from "@/lib/contact";
+import { getWhatsAppBotNumber } from "@/lib/env";
 import { PaymentClient } from "@/components/customer/payment-client";
 import { SiteHeader, SiteFooter } from "@/components/customer/site-header";
 import { FormCard, FormContainer, FormPage } from "@/components/customer/form-ui";
@@ -58,10 +59,16 @@ export default async function PaymentPage({
   }
 
   const contact = await firstOwnerNumber();
+  const botNumber = getWhatsAppBotNumber() || null;
   return (
     <FormPage>
       <SiteHeader backHref="/" backLabel="Beranda" />
-      <PaymentClient order={order} token={token!} contactPhone={contact} />
+      <PaymentClient
+        order={order}
+        token={token!}
+        contactPhone={contact}
+        botWhatsappNumber={botNumber}
+      />
       <SiteFooter />
     </FormPage>
   );
