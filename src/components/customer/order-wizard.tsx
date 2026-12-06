@@ -42,7 +42,13 @@ function newIdempotencyKey() {
   return `ord_${Date.now()}_${Math.random().toString(36).slice(2)}`;
 }
 
-export function OrderWizard({ data }: { data: PublicOverviewDTO }) {
+export function OrderWizard({
+  data,
+  botNumber,
+}: {
+  data: PublicOverviewDTO;
+  botNumber: string | null;
+}) {
   const router = useRouter();
   const { product, session, stats } = data;
   const [submitting, setSubmitting] = useState(false);
@@ -100,6 +106,10 @@ export function OrderWizard({ data }: { data: PublicOverviewDTO }) {
     }
 
     setSubmitting(true);
+    // Pre-open a blank tab inside the click gesture so popup blockers accept it.
+    // We later redirect it to wa.me so customer starts a chat with the bot — Baileys
+    // can only deliver outbound messages to numbers that have messaged it first.
+    const chatWindow = botNumber ? window.open("about:blank", "_blank") : null;
     try {
       const res = await fetch("/api/orders", {
         method: "POST",
@@ -113,10 +123,11 @@ export function OrderWizard({ data }: { data: PublicOverviewDTO }) {
           idempotencyKey: getIdempotencyKey(),
         }),
       });
-      const json = (await res.json()) as { error?: string; paymentUrl?: string };
+      const json = (await res.json()) as { error?: string; paymentUrl?: string; orderNumber?: string };
       if (!res.ok || !json.paymentUrl) {
         toast.error(json.error ?? "Pesanan gagal dibuat.");
         setSubmitting(false);
+        if (chatWindow) chatWindow.close();
         return;
       }
       try {
@@ -124,11 +135,17 @@ export function OrderWizard({ data }: { data: PublicOverviewDTO }) {
       } catch {
         // ignore storage denial
       }
+      if (chatWindow && botNumber) {
+        const orderLabel = json.orderNumber ? `#${json.orderNumber}` : "saya";
+        const message = `Halo GEPRRREK, saya baru buat pesanan ${orderLabel}. Mohon kirim update pesanan ke WhatsApp ini.`;
+        chatWindow.location.href = `https://wa.me/${botNumber}?text=${encodeURIComponent(message)}`;
+      }
       toast.success("Pesanan dibuat. Lanjut ke pembayaran.");
       router.push(json.paymentUrl.replace(window.location.origin, ""));
     } catch {
       toast.error("Tidak dapat terhubung ke server. Periksa koneksimu lalu coba lagi.");
       setSubmitting(false);
+      if (chatWindow) chatWindow.close();
     }
   }
 
