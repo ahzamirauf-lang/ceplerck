@@ -17,6 +17,7 @@ import type {
   WhatsAppMessage,
 } from "@/types";
 import { todayInJakarta } from "@/lib/format";
+import { DEFAULT_MESSAGES, MESSAGE_KEYS, resolveTemplates, settingKeyFor } from "@/lib/whatsapp/templates";
 import { createServiceClient } from "@/lib/supabase/server";
 import type {
   Actor,
@@ -807,6 +808,57 @@ class SupabaseStore implements DataStore {
       { onConflict: "phone_number" }
     );
     if (error) throw new Error(error.message);
+  }
+
+  async getMessageTemplates(): Promise<Record<string, string>> {
+    const rows = must(await this.db().from("app_settings").select("setting_key, setting_value")) as Row[];
+    return resolveTemplates(new Map(rows.map((row) => [String(row.setting_key), String(row.setting_value ?? "")])));
+  }
+
+  async saveMessageTemplates(input: Record<string, string>, actor: Actor): Promise<Record<string, string>> {
+    const { error } = await this.db().from("app_settings").upsert(
+      MESSAGE_KEYS.map((key) => {
+        const value = (input[key] ?? "").trim();
+        return {
+          setting_key: settingKeyFor(key),
+          setting_value: value === DEFAULT_MESSAGES[key] ? "" : value.slice(0, 2000),
+          updated_at: now(),
+          updated_by: actor.id,
+        };
+      }),
+      { onConflict: "setting_key" }
+    );
+    if (error) throw new Error(error.message);
+    await this.log(actor, "messages.updated", "Teks pesan bot diperbarui.");
+    return this.getMessageTemplates();
+  }
+
+  async getOrdersForPickupReminder(sessionDate: string): Promise<OrderWithDetails[]> {
+    const { data, error } = await this.db()
+      .from("orders")
+      .select("*, order_sessions!inner(session_date)")
+      .eq("order_sessions.session_date", sessionDate)
+      .eq("payment_status", "PAID")
+      .in("order_status", ["PAYMENT_CONFIRMED", "PREPARING", "READY_FOR_PICKUP"]);
+    if (error) throw new Error(error.message);
+    const candidates = ((data ?? []) as Row[]).map(mapOrder);
+    if (candidates.length === 0) return [];
+
+    const { data: sent, error: sentError } = await this.db()
+      .from("whatsapp_messages")
+      .select("order_id")
+      .eq("message_type", "pickup_reminder")
+      .gte("created_at", `${sessionDate}T00:00:00`)
+      .lt("created_at", `${sessionDate}T23:59:59.999`);
+    if (sentError) throw new Error(sentError.message);
+    const already = new Set(((sent ?? []) as Row[]).map((row) => String(row.order_id)));
+    const out: OrderWithDetails[] = [];
+    for (const order of candidates) {
+      if (already.has(order.id)) continue;
+      const full = await this.getOrderById(order.id);
+      if (full) out.push(full);
+    }
+    return out;
   }
 
   async expireReservations(): Promise<number> {

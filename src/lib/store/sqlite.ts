@@ -4,6 +4,7 @@ import path from "node:path";
 import fs from "node:fs";
 import { hashPassword } from "@/lib/security/password";
 import { todayInJakarta, tomorrowInJakarta } from "@/lib/format";
+import { DEFAULT_MESSAGES, MESSAGE_KEYS, resolveTemplates, settingKeyFor } from "@/lib/whatsapp/templates";
 import type {
   AdminActivityLog,
   AdminUser,
@@ -1399,6 +1400,47 @@ class SqliteStore implements DataStore {
            context = excluded.context, updated_at = excluded.updated_at`
       )
       .run(phone, state, JSON.stringify(context ?? {}), now());
+  }
+
+  async getMessageTemplates(): Promise<Record<string, string>> {
+    const rows = this.db().prepare("SELECT setting_key, setting_value FROM app_settings").all() as Row[];
+    return resolveTemplates(new Map(rows.map((row) => [String(row.setting_key), String(row.setting_value ?? "")])));
+  }
+
+  async saveMessageTemplates(input: Record<string, string>, actor: Actor): Promise<Record<string, string>> {
+    const db = this.db();
+    const ts = now();
+    const stmt = db.prepare(
+      `INSERT INTO app_settings (setting_key, setting_value, updated_at, updated_by)
+       VALUES (?, ?, ?, ?)
+       ON CONFLICT(setting_key) DO UPDATE SET setting_value = excluded.setting_value,
+         updated_at = excluded.updated_at, updated_by = excluded.updated_by`
+    );
+    for (const key of MESSAGE_KEYS) {
+      const value = (input[key] ?? "").trim();
+      stmt.run(settingKeyFor(key), value === DEFAULT_MESSAGES[key] ? "" : value.slice(0, 2000), ts, actor.id);
+    }
+    this.log(actor, "messages.updated", "Teks pesan bot diperbarui.");
+    return this.getMessageTemplates();
+  }
+
+  async getOrdersForPickupReminder(sessionDate: string): Promise<OrderWithDetails[]> {
+    const rows = this.db()
+      .prepare(
+        `SELECT ${ORDER_COLUMNS} FROM orders o
+         JOIN order_sessions s ON s.id = o.session_id
+         WHERE s.session_date = ?
+           AND o.payment_status = 'PAID'
+           AND o.order_status IN ('PAYMENT_CONFIRMED','PREPARING','READY_FOR_PICKUP')
+           AND NOT EXISTS (
+             SELECT 1 FROM whatsapp_messages m
+             WHERE m.order_id = o.id
+               AND m.message_type = 'pickup_reminder'
+               AND substr(m.created_at, 1, 10) = ?
+           )`
+      )
+      .all(sessionDate, sessionDate) as Row[];
+    return rows.map((row) => this.withDetails(mapOrder(row)));
   }
 
   async expireReservations(): Promise<number> {
