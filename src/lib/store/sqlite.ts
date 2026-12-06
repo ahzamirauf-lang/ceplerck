@@ -4,7 +4,14 @@ import path from "node:path";
 import fs from "node:fs";
 import { hashPassword } from "@/lib/security/password";
 import { todayInJakarta, tomorrowInJakarta } from "@/lib/format";
-import { DEFAULT_MESSAGES, MESSAGE_KEYS, resolveTemplates, settingKeyFor } from "@/lib/whatsapp/templates";
+import {
+  DEFAULT_MESSAGES,
+  MESSAGE_KEYS,
+  enabledKeyFor,
+  resolveConfig,
+  settingKeyFor,
+  type MessageConfig,
+} from "@/lib/whatsapp/templates";
 import type {
   AdminActivityLog,
   AdminUser,
@@ -1402,12 +1409,15 @@ class SqliteStore implements DataStore {
       .run(phone, state, JSON.stringify(context ?? {}), now());
   }
 
-  async getMessageTemplates(): Promise<Record<string, string>> {
+  async getMessageConfig(): Promise<MessageConfig> {
     const rows = this.db().prepare("SELECT setting_key, setting_value FROM app_settings").all() as Row[];
-    return resolveTemplates(new Map(rows.map((row) => [String(row.setting_key), String(row.setting_value ?? "")])));
+    return resolveConfig(new Map(rows.map((row) => [String(row.setting_key), String(row.setting_value ?? "")])));
   }
 
-  async saveMessageTemplates(input: Record<string, string>, actor: Actor): Promise<Record<string, string>> {
+  async saveMessageTemplates(
+    input: { templates: Record<string, string>; enabled: Record<string, boolean> },
+    actor: Actor
+  ): Promise<MessageConfig> {
     const db = this.db();
     const ts = now();
     const stmt = db.prepare(
@@ -1417,11 +1427,12 @@ class SqliteStore implements DataStore {
          updated_at = excluded.updated_at, updated_by = excluded.updated_by`
     );
     for (const key of MESSAGE_KEYS) {
-      const value = (input[key] ?? "").trim();
+      const value = (input.templates[key] ?? "").trim();
       stmt.run(settingKeyFor(key), value === DEFAULT_MESSAGES[key] ? "" : value.slice(0, 2000), ts, actor.id);
+      stmt.run(enabledKeyFor(key), input.enabled[key] === false ? "0" : "1", ts, actor.id);
     }
     this.log(actor, "messages.updated", "Teks pesan bot diperbarui.");
-    return this.getMessageTemplates();
+    return this.getMessageConfig();
   }
 
   async getOrdersForPickupReminder(sessionDate: string): Promise<OrderWithDetails[]> {

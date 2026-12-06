@@ -10,11 +10,14 @@ export const metadata = { title: "Pesan Bot" };
 
 export default async function AdminMessagesPage() {
   const store = getStore();
-  const stored = await store.getMessageTemplates();
+  const config = await store.getMessageConfig();
   // Normalise to the known keys so the form always has every field.
   const messages = Object.fromEntries(
-    MESSAGE_KEYS.map((key) => [key, stored[key] ?? DEFAULT_MESSAGES[key]])
+    MESSAGE_KEYS.map((key) => [key, config.templates[key] ?? DEFAULT_MESSAGES[key]])
   ) as Record<(typeof MESSAGE_KEYS)[number], string>;
+  const enabled = Object.fromEntries(
+    MESSAGE_KEYS.map((key) => [key, config.enabled[key] ?? true])
+  ) as Record<(typeof MESSAGE_KEYS)[number], boolean>;
   const whatsappConfigured = isWhatsAppConfigured();
 
   return (
@@ -43,7 +46,7 @@ export default async function AdminMessagesPage() {
         </div>
       ) : null}
 
-      <MessagesForm initial={messages} />
+      <MessagesForm initial={messages} initialEnabled={enabled} />
     </div>
   );
 }

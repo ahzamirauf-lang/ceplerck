@@ -4,7 +4,7 @@ import type { Order, OrderSession, OrderStatus, OrderWithDetails } from "@/types
 import { ORDER_STATUS_LABELS } from "@/types";
 import { getStore } from "@/lib/store";
 import { sendWhatsAppButtons, sendWhatsAppImage, sendWhatsAppText } from "@/lib/whatsapp/client";
-import { renderMessage, type MessageKey } from "@/lib/whatsapp/templates";
+import { DEFAULT_MESSAGES, renderMessage, type MessageKey } from "@/lib/whatsapp/templates";
 
 export function trackingUrl(order: Pick<Order, "orderNumber" | "trackingToken">): string {
   return `${getAppUrl()}/tracking/${encodeURIComponent(order.orderNumber)}?token=${encodeURIComponent(order.trackingToken)}`;
@@ -33,14 +33,16 @@ async function safe(fn: () => Promise<unknown>) {
   }
 }
 
-async function msgVars(
+async function buildMsg(
   key: MessageKey,
   order: Order,
   session: OrderSession | null,
   extra: Record<string, string> = {}
-): Promise<string> {
-  const templates = await getStore().getMessageTemplates().catch(() => ({} as Record<string, string>));
-  return renderMessage(templates[key] ?? "", {
+): Promise<{ enabled: boolean; text: string }> {
+  const cfg = await getStore().getMessageConfig().catch(() => null);
+  const template = cfg?.templates[key] ?? DEFAULT_MESSAGES[key];
+  const enabled = cfg ? cfg.enabled[key] : true;
+  const text = renderMessage(template, {
     nama: order.customerName,
     order: order.orderNumber,
     jurusan: order.major,
@@ -54,15 +56,18 @@ async function msgVars(
     alasan: extra.alasan ?? "-",
     catatan: extra.catatan ?? "-",
   });
+  return { enabled, text };
 }
 
 export async function notifyOrderCreated(order: Order, session: OrderSession) {
-  await safe(async () =>
-    sendWhatsAppText(order.whatsappNumber, await msgVars("order_created", order, session), {
+  await safe(async () => {
+    const m = await buildMsg("order_created", order, session);
+    if (!m.enabled) return;
+    await sendWhatsAppText(order.whatsappNumber, m.text, {
       messageType: "order_created",
       orderId: order.id,
-    })
-  );
+    });
+  });
 
   const owners = await getOwnerNumbers();
   await safe(() =>
@@ -91,12 +96,14 @@ export async function notifyProofSubmitted(order: OrderWithDetails) {
     proofUrl && (proof?.fileUrl.startsWith("http") || getWhatsAppTransport() === "baileys")
   );
 
-  await safe(async () =>
-    sendWhatsAppText(order.whatsappNumber, await msgVars("proof_received", order, order.session), {
+  await safe(async () => {
+    const m = await buildMsg("proof_received", order, order.session);
+    if (!m.enabled) return;
+    await sendWhatsAppText(order.whatsappNumber, m.text, {
       messageType: "proof_received",
       orderId: order.id,
-    })
-  );
+    });
+  });
 
   await safe(() =>
     Promise.all(
@@ -124,42 +131,47 @@ export async function notifyProofSubmitted(order: OrderWithDetails) {
 }
 
 export async function notifyPaymentConfirmed(order: Order, session: OrderSession | null) {
-  await safe(async () =>
-    sendWhatsAppText(order.whatsappNumber, await msgVars("payment_confirmed", order, session), {
+  await safe(async () => {
+    const m = await buildMsg("payment_confirmed", order, session);
+    if (!m.enabled) return;
+    await sendWhatsAppText(order.whatsappNumber, m.text, {
       messageType: "payment_confirmed",
       orderId: order.id,
-    })
-  );
+    });
+  });
 }
 
 export async function notifyPaymentRejected(order: Order, reason: string) {
-  await safe(async () =>
-    sendWhatsAppButtons(
+  await safe(async () => {
+    const m = await buildMsg("payment_rejected", order, null, { alasan: reason });
+    if (!m.enabled) return;
+    await sendWhatsAppButtons(
       order.whatsappNumber,
-      await msgVars("payment_rejected", order, null, { alasan: reason }),
+      m.text,
       [
         { id: `customer_upload:${order.id}`, title: "Upload Ulang" },
         { id: `customer_cancel:${order.id}`, title: "Batalkan" },
       ],
       { messageType: "payment_rejected", orderId: order.id }
-    )
-  );
+    );
+  });
 }
 
 export async function notifyCancelled(order: Order, session: OrderSession | null, byOwner: boolean) {
   const catatan = byOwner
     ? "Silakan hubungi owner GEPRRREK jika kamu membutuhkan bantuan atau refund."
     : "Kuota pesanan sudah dikembalikan. Kamu dapat membuat pesanan baru selama kuota masih tersedia.";
-  await safe(async () =>
-    sendWhatsAppText(
-      order.whatsappNumber,
-      await msgVars("order_cancelled", order, session, {
-        alasan: order.cancellationReason ?? "Dibatalkan",
-        catatan,
-      }),
-      { messageType: "order_cancelled", orderId: order.id }
-    )
-  );
+  await safe(async () => {
+    const m = await buildMsg("order_cancelled", order, session, {
+      alasan: order.cancellationReason ?? "Dibatalkan",
+      catatan,
+    });
+    if (!m.enabled) return;
+    await sendWhatsAppText(order.whatsappNumber, m.text, {
+      messageType: "order_cancelled",
+      orderId: order.id,
+    });
+  });
 
   if (!byOwner) {
     const owners = await getOwnerNumbers();
@@ -187,34 +199,40 @@ export async function notifyStatusUpdate(order: Order, status: OrderStatus) {
   const key = STATUS_TEMPLATE[status];
   if (!key) return;
   const session = "session" in order ? (order as OrderWithDetails).session : null;
-  await safe(async () =>
-    sendWhatsAppText(order.whatsappNumber, await msgVars(key, order, session), {
+  await safe(async () => {
+    const m = await buildMsg(key, order, session);
+    if (!m.enabled) return;
+    await sendWhatsAppText(order.whatsappNumber, m.text, {
       messageType: `status_${status.toLowerCase()}`,
       orderId: order.id,
-    })
-  );
+    });
+  });
 }
 
 export async function notifyPickupReminder(order: OrderWithDetails) {
-  await safe(async () =>
-    sendWhatsAppText(order.whatsappNumber, await msgVars("pickup_reminder", order, order.session), {
+  await safe(async () => {
+    const m = await buildMsg("pickup_reminder", order, order.session);
+    if (!m.enabled) return;
+    await sendWhatsAppText(order.whatsappNumber, m.text, {
       messageType: "pickup_reminder",
       orderId: order.id,
-    })
-  );
+    });
+  });
 }
 
 export async function notifyPaymentFollowup(order: Order) {
-  await safe(async () =>
-    sendWhatsAppButtons(
+  await safe(async () => {
+    const m = await buildMsg("payment_followup", order, null);
+    if (!m.enabled) return;
+    await sendWhatsAppButtons(
       order.whatsappNumber,
-      await msgVars("payment_followup", order, null),
+      m.text,
       [
         { id: `customer_upload:${order.id}`, title: "Kirim Bukti" },
         { id: `customer_cancel:${order.id}`, title: "Batalkan" },
         { id: `customer_track:${order.id}`, title: "Cek Status" },
       ],
       { messageType: "payment_followup", orderId: order.id }
-    )
-  );
+    );
+  });
 }

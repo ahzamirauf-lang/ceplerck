@@ -15,6 +15,7 @@ import type {
   SalesPoint,
   WhatsAppMessage,
 } from "@/types";
+import type { MessageConfig } from "@/lib/whatsapp/templates";
 
 export interface Actor {
   id: string | null;
@@ -133,8 +134,11 @@ export interface DataStore {
   getWhatsAppSession(phone: string): Promise<WhatsAppSessionState | null>;
   setWhatsAppSession(phone: string, state: string, context: Record<string, unknown>): Promise<void>;
 
-  getMessageTemplates(): Promise<Record<string, string>>;
-  saveMessageTemplates(input: Record<string, string>, actor: Actor): Promise<Record<string, string>>;
+  getMessageConfig(): Promise<MessageConfig>;
+  saveMessageTemplates(
+    input: { templates: Record<string, string>; enabled: Record<string, boolean> },
+    actor: Actor
+  ): Promise<MessageConfig>;
   getOrdersForPickupReminder(sessionDate: string): Promise<OrderWithDetails[]>;
 
   expireReservations(): Promise<number>;

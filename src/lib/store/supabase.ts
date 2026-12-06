@@ -17,7 +17,14 @@ import type {
   WhatsAppMessage,
 } from "@/types";
 import { todayInJakarta } from "@/lib/format";
-import { DEFAULT_MESSAGES, MESSAGE_KEYS, resolveTemplates, settingKeyFor } from "@/lib/whatsapp/templates";
+import {
+  DEFAULT_MESSAGES,
+  MESSAGE_KEYS,
+  enabledKeyFor,
+  resolveConfig,
+  settingKeyFor,
+  type MessageConfig,
+} from "@/lib/whatsapp/templates";
 import { createServiceClient } from "@/lib/supabase/server";
 import type {
   Actor,
@@ -810,27 +817,37 @@ class SupabaseStore implements DataStore {
     if (error) throw new Error(error.message);
   }
 
-  async getMessageTemplates(): Promise<Record<string, string>> {
+  async getMessageConfig(): Promise<MessageConfig> {
     const rows = must(await this.db().from("app_settings").select("setting_key, setting_value")) as Row[];
-    return resolveTemplates(new Map(rows.map((row) => [String(row.setting_key), String(row.setting_value ?? "")])));
+    return resolveConfig(new Map(rows.map((row) => [String(row.setting_key), String(row.setting_value ?? "")])));
   }
 
-  async saveMessageTemplates(input: Record<string, string>, actor: Actor): Promise<Record<string, string>> {
-    const { error } = await this.db().from("app_settings").upsert(
-      MESSAGE_KEYS.map((key) => {
-        const value = (input[key] ?? "").trim();
-        return {
+  async saveMessageTemplates(
+    input: { templates: Record<string, string>; enabled: Record<string, boolean> },
+    actor: Actor
+  ): Promise<MessageConfig> {
+    const ts = now();
+    const upserts = MESSAGE_KEYS.flatMap((key) => {
+      const value = (input.templates[key] ?? "").trim();
+      return [
+        {
           setting_key: settingKeyFor(key),
           setting_value: value === DEFAULT_MESSAGES[key] ? "" : value.slice(0, 2000),
-          updated_at: now(),
+          updated_at: ts,
           updated_by: actor.id,
-        };
-      }),
-      { onConflict: "setting_key" }
-    );
+        },
+        {
+          setting_key: enabledKeyFor(key),
+          setting_value: input.enabled[key] === false ? "0" : "1",
+          updated_at: ts,
+          updated_by: actor.id,
+        },
+      ];
+    });
+    const { error } = await this.db().from("app_settings").upsert(upserts, { onConflict: "setting_key" });
     if (error) throw new Error(error.message);
     await this.log(actor, "messages.updated", "Teks pesan bot diperbarui.");
-    return this.getMessageTemplates();
+    return this.getMessageConfig();
   }
 
   async getOrdersForPickupReminder(sessionDate: string): Promise<OrderWithDetails[]> {
