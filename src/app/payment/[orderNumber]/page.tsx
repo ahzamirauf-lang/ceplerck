@@ -63,12 +63,7 @@ export default async function PaymentPage({
   return (
     <FormPage>
       <SiteHeader backHref="/" backLabel="Beranda" />
-      <PaymentClient
-        order={order}
-        token={token!}
-        contactPhone={contact}
-        botWhatsappNumber={botNumber}
-      />
+      <PaymentClient order={order} token={token!} contactPhone={contact} botWhatsappNumber={botNumber} />
       <SiteFooter />
     </FormPage>
   );
