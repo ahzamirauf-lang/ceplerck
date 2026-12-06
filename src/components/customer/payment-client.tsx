@@ -442,7 +442,7 @@ export function PaymentClient({
                         onClick={() => void upload()}
                         loading={uploading}
                         disabled={uploading}
-                        className={cn(formButtonClass, "h-10 flex-1 px-5 text-sm")}
+                        className={cn(formButtonClass, "h-11 flex-1 rounded-lg px-5 text-sm font-semibold")}
                       >
                         {uploading ? "Mengunggah..." : "Kirim bukti"}
                       </Button>
@@ -450,7 +450,7 @@ export function PaymentClient({
                         type="button"
                         variant="outline"
                         disabled={uploading}
-                        className="h-10 rounded px-5 text-sm shadow-none"
+                        className="h-11 rounded-lg px-5 text-sm font-semibold shadow-none sm:w-28"
                         onClick={() => setFile(null)}
                       >
                         Batal
