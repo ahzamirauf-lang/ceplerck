@@ -10,8 +10,8 @@ export const runtime = "nodejs";
 
 const actionSchema = z.object({
   action: z.enum(["create", "update", "open", "close", "activate"]),
-  id: z.string().min(1).optional(),
-  reason: z.string().max(200).optional(),
+  id: z.string().min(1).nullish(),
+  reason: z.string().max(200).nullish(),
 });
 
 export async function POST(req: NextRequest) {
